@@ -17,9 +17,9 @@ window.__ivfE2E = async function () {
   // start in English (the language choice is remembered on the device)
   if ($('[data-lang]').textContent.trim() === 'EN') { $('[data-lang]').click(); await wait(300); }
   if ($('[data-view="grid"][aria-pressed="false"]')) { $('[data-view="grid"]').click(); await wait(300); }
-  log('default view (Thailand, current): 21 fluids, NSS first, Plasma-Lyte A hidden', $$('#fluid-list [data-fluid]').length === 21 && $('#fluid-list [data-fluid]').dataset.fluid === 'nss' && !card('pla'), $$('#fluid-list [data-fluid]').length);
+  log('default view (Thailand, current): 30 fluids, NSS first, Plasma-Lyte A hidden', $$('#fluid-list [data-fluid]').length === 30 && $('#fluid-list [data-fluid]').dataset.fluid === 'nss' && !card('pla'), $$('#fluid-list [data-fluid]').length);
   $('[data-country-all]').click(); await wait(250);
-  log('All countries: 22 fluids', $$('#fluid-list [data-fluid]').length === 22, $$('#fluid-list [data-fluid]').length);
+  log('All countries: 36 fluids', $$('#fluid-list [data-fluid]').length === 36, $$('#fluid-list [data-fluid]').length);
 
   // Label values
   log('NSS: Na 154, Cl 154, 308 mOsm/L, pH 5.0 (4.5–7.0)', /154/.test(tile('nss', 'na')) && /154/.test(tile('nss', 'cl')) && /308/.test(fact('nss', 'osm')) && /5\.0 \(4\.5–7\.0\)/.test(fact('nss', 'ph')), [tile('nss', 'na'), fact('nss', 'osm')]);
@@ -49,19 +49,19 @@ window.__ivfE2E = async function () {
   for (const [q, want] of [['acetar', ['acetar', 'acetar5']], ['DN/2', ['d5s2']], ['rls', ['lrs']], ['otsuka', null], ['น้ำเกลือ', ['nss', 'half', 'nacl3']]]) {
     await type(input, q);
     const got = $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid);
-    log(`search "${q}"`, want ? want.every(w => got.includes(w)) && (q !== 'DN/2' || got.length <= 3) : got.length >= 10 && !got.includes('pla') && !got.includes('sterofundin'), got.join());
+    log(`search "${q}"`, want ? want.every(w => got.includes(w)) && (q !== 'DN/2' || got.length <= 3) : got.length >= 10 && got.includes('pla') && !got.includes('sterofundin'), got.join());
   }
   await type(input, ''); await wait(150);
 
   // Filters
   const fb = $('[data-filters-toggle]'); if (!$('[data-filter-bar]').offsetParent) { fb.click(); await wait(200); }
   $('[data-filter-family="balanced"]').click(); await wait(200);
-  log('filter Balanced: 6 fluids and a chip', $$('#fluid-list [data-fluid]').length === 6 && !!$('[data-chip="fam-balanced"]'), $$('#fluid-list [data-fluid]').length);
+  log('filter Balanced: 7 fluids and a chip', $$('#fluid-list [data-fluid]').length === 7 && !!$('[data-chip="fam-balanced"]'), $$('#fluid-list [data-fluid]').length);
   $('[data-filter-has="ca"]').click(); await wait(200);
-  log('Balanced + contains calcium: LRS, Acetar, Acetar-5, Sterofundin', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).sort().join() === 'acetar,acetar5,lrs,sterofundin', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).join());
+  log('Balanced + contains calcium: LRS, Acetar, Acetar-5, Sterofundin, 5% dextrose in LRS', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).sort().join() === 'acetar,acetar5,d5lr,lrs,sterofundin', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).join());
   $('[data-clear-filters]').click(); await wait(200);
   $('[data-filter-band="resus"]').click(); await wait(200);
-  log('Na 130–154 band: 11 fluids', $$('#fluid-list [data-fluid]').every(x => { const f = FLUIDS.find(y => y.id === x.dataset.fluid); return num(f, 'na') >= 130 && num(f, 'na') <= 154; }) && $$('#fluid-list [data-fluid]').length === 11, $$('#fluid-list [data-fluid]').length);
+  log('Na 130–154 band: 15 fluids', $$('#fluid-list [data-fluid]').every(x => { const f = FLUIDS.find(y => y.id === x.dataset.fluid); return num(f, 'na') >= 130 && num(f, 'na') <= 154; }) && $$('#fluid-list [data-fluid]').length === 15, $$('#fluid-list [data-fluid]').length);
   $('[data-clear-filters]').click(); await wait(200);
   $('[data-filter-ph="acidic"]').click(); await wait(200);
   log('filter pH < 6.0 (acidic): fluids with pH < 6.0 and chip shown', $$('#fluid-list [data-fluid]').length >= 6 && !!$('[data-chip="ph-acidic"]'), $$('#fluid-list [data-fluid]').length);
@@ -74,19 +74,19 @@ window.__ivfE2E = async function () {
   $('[data-country-all]').click(); await wait(200);
   log('no country selected: empty list with a note', $$('#fluid-list [data-fluid]').length === 0 && /country/i.test($('[data-empty-note]').textContent), '');
   $('[data-filter-country="jp"]').click(); await wait(200);
-  log('Japan, current: NSS, 5% and 10% dextrose, LRS, Acetar, Acetar-5, albumin 5/20/25%, mannitol 20%', ids() === 'acetar,acetar5,alb20,alb25,alb5,d10w,d5w,lrs,man20,nss', ids());
+  log('Japan, current: NSS, 5%, 10%, 20% and 50% dextrose, LRS, 5% dextrose in LRS, Acetar, Acetar-5, bicarbonate 8.4%, HES 6%, albumin 5/20/25%, mannitol 20%', ids() === 'acetar,acetar5,alb20,alb25,alb5,d10w,d20,d50,d5lr,d5w,hco84,lrs,man20,nss,voluven', ids());
   $('[data-country-all]').click(); await wait(200);
   $('[data-filter-reg="past"]').click(); await wait(200); $('[data-filter-reg="current"]').click(); await wait(200);
-  log('status Past only (all countries): 3% NaCl (Ireland), albumin 25% (UK, Ireland), mannitol 20% (Ireland)', ids() === 'alb25,man20,nacl3', ids());
+  log('status Past only (all countries): 3% NaCl, albumin 25%, mannitol 20%, 20% dextrose (Thailand), Ringer’s, HES 6%, dextran 40', ids() === 'alb25,d20,dex40,man20,nacl3,ringer,voluven', ids());
   $('[data-filter-reg="never"]').click(); await wait(200); $('[data-filter-reg="past"]').click(); await wait(200);
   log('status Never only: fluids missing from at least one country (5%D/N/5, TOP Balance; not NSS)', ids().includes('d5s5') && ids().includes('topbal') && !ids().split(',').includes('nss'), ids());
   $('[data-filter-reg="current"]').click(); await wait(200); $('[data-filter-reg="never"]').click(); await wait(200);
-  log('back to current in all countries: 22 fluids', $$('#fluid-list [data-fluid]').length === 22, $$('#fluid-list [data-fluid]').length);
+  log('back to current in all countries: 36 fluids', $$('#fluid-list [data-fluid]').length === 36, $$('#fluid-list [data-fluid]').length);
 
   // Sort
   const sort = $('[data-sort]'); const setSort = async (v) => { const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set; set.call(sort, v); sort.dispatchEvent(new Event('change', { bubbles: true })); await wait(200); };
   await setSort('naDesc');
-  log('sort by sodium: 3% NaCl first, dextrose in water/mannitol last', $('#fluid-list [data-fluid]').dataset.fluid === 'nacl3' && ['d5w', 'd10w', 'man20'].includes($$('#fluid-list [data-fluid]').pop().dataset.fluid), '');
+  log('sort by sodium: bicarbonate 8.4% first, then 7.5%; dextrose in water/mannitol last', $('#fluid-list [data-fluid]').dataset.fluid === 'hco84' && $$('#fluid-list [data-fluid]')[1].dataset.fluid === 'hco75' && ['d5w', 'd10w', 'd20', 'd50', 'man20'].includes($$('#fluid-list [data-fluid]').pop().dataset.fluid), $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).slice(0, 3).join());
   await setSort('type');
 
   // Detail view
@@ -292,8 +292,43 @@ window.__ivfE2E = async function () {
   $('[data-theme-toggle]').click(); await wait(150);
   // List view
   $('[data-view="list"]').click(); await wait(250);
-  log('list view shows every fluid with values', $('#fluid-list').dataset.viewMode === 'list' && $$('#fluid-list [data-row-values]').length === 22, '');
+  log('list view shows every fluid with values', $('#fluid-list').dataset.viewMode === 'list' && $$('#fluid-list [data-row-values]').length === 36, '');
+  { const keys = $$('[data-guide-buttons] [data-guide]').map(x => x.dataset.guide).join();
+    log('guide buttons grouped by task, in soft tints (light background, coloured text)', keys === 'choose,maint,drip,sodium,relower,water,kguide,dka,gir,icp,albumin' && getComputedStyle($('[data-guide="relower"]')).color !== 'rgb(255, 255, 255)', keys); }
+  // Table view (Bedside UI): one row per fluid, fluid column pinned, view name shown on the toggle
+  $('[data-view="table"]').click(); await wait(300);
+  const rowsT = $$('#fluid-list [data-table-row]');
+  const nameTd = $('[data-table-row] td'), nameStyle = nameTd ? getComputedStyle(nameTd) : null;
+  log('table view: one row per fluid, 36 rows, view name on the toggle', $('#fluid-list').dataset.viewMode === 'table' && rowsT.length === 36 && /Table/.test(($('[data-view-label]') || {}).textContent || ''), rowsT.length);
+  log('table view: fluid column is pinned and the table scrolls inside its own box', !!nameStyle && nameStyle.position === 'sticky' && getComputedStyle($('[data-fluid-table]')).overflowX === 'auto' && document.documentElement.scrollWidth <= innerWidth, '');
+  log('table view: NSS row shows sodium 154 and chloride 154', /154/.test($('[data-table-row="nss"] [data-ion="na"]').textContent) && /154/.test($('[data-table-row="nss"] [data-ion="cl"]').textContent), $('[data-table-row="nss"] [data-ion="na"]').textContent);
+  log('table view: choice is remembered', localStorage.getItem('ivf-view') === 'table', '');
+  $('[data-table-row="nss"] [data-select]').click(); await wait(200);
+  log('table view: Select adds the fluid to the selection bar', !!$('[data-select-bar]'), '');
+  $('[data-bar-clear]').click(); await wait(200);
+  $('[data-table-row="nss"] [data-details]').click(); await wait(300);
+  log('table view: Details opens the fluid', !!$('[data-detail-modal="nss"]'), ''); await esc();
   $('[data-view="grid"]').click(); await wait(250);
+  // New fluids (records checked 9 Nov 2026): values, Thai status and calculator exclusions
+  log('NSS + KCl 20: Na 154, K 20, label osmolarity 348', /154/.test(tile('nsskcl20', 'na')) && /20/.test(tile('nsskcl20', 'k')) && /348/.test(fact('nsskcl20', 'osm')), [tile('nsskcl20', 'na'), tile('nsskcl20', 'k')]);
+  log('5% dextrose in LRS: lactate 28, label osmolarity 525 and energy 180', /Lactate 28/.test(fact('d5lr', 'buffer')) && /525/.test(fact('d5lr', 'osm')) && /180/.test(fact('d5lr', 'kcal')), fact('d5lr', 'buffer'));
+  log('50% dextrose: 500 g/L, 1700 kcal/L, label osmolarity 2530', /500/.test(fact('d50', 'dex')) && /1700/.test(fact('d50', 'kcal')) && /2530/.test(fact('d50', 'osm')), fact('d50', 'dex'));
+  log('20% dextrose (anhydrous record): energy Unknown, not calculated', /anhydrous/.test(fact('d20', 'dex')) && /Unknown/.test(fact('d20', 'kcal')), fact('d20', 'kcal'));
+  log('sodium bicarbonate 8.4%: Na 1000, bicarbonate 1000 mmol/L, calculated osmolarity 2000, label pH ≈ 8', /1000/.test(tile('hco84', 'na')) && /Bicarbonate 1000/.test(fact('hco84', 'buffer')) && /2000/.test(fact('hco84', 'osm')) && /8/.test(fact('hco84', 'ph')), fact('hco84', 'buffer'));
+  log('gelatin 4%: Na 154 and osmolarity 274 calculated; energy Unknown (polymer)', /154/.test(tile('gel', 'na')) && /274/.test(fact('gel', 'osm')) && /Unknown/.test(fact('gel', 'kcal')), fact('gel', 'osm'));
+  log('Thai register: 20% dextrose and Ringer’s have cancelled records only (past), 50% dextrose has four current', regIn(FLUIDS.find(f => f.id === 'd20'), 'th').status === 'past' && regIn(FLUIDS.find(f => f.id === 'ringer'), 'th').status === 'past' && regIn(FLUIDS.find(f => f.id === 'd50'), 'th').items.length === 4, '');
+  log('no albumin warning on gelatin, starch or dextran (it is the albumin label’s)', ['gel', 'voluven', 'dex40'].every(id => !card(id).querySelector('[data-flag="colloid"]')) && !!card('alb5').querySelector('[data-flag="colloid"]'), '');
+  { const calc = FLUIDS.filter(f => isCrystalloid(f)).map(f => f.id);
+    log('calculators leave out colloids, bicarbonate, mannitol and dextrose above 10%', !['gel', 'voluven', 'dex40', 'hco84', 'hco75', 'hco126', 'man20', 'd20', 'd50', 'alb5'].some(id => calc.includes(id)) && ['nss', 'd5w', 'd10w', 'nsskcl20', 'd5lr'].every(id => calc.includes(id)), calc.length); }
+  // Donate button (heart) with the PromptPay QR pop-up
+  { const db = $('[data-donate-btn]'); db.click(); await wait(400);
+    const dm = $('[data-donate-modal]'), img = dm && dm.querySelector('[data-donate-qr]');
+    if (img && !img.complete) await new Promise(r => { img.onload = r; img.onerror = r; setTimeout(r, 2000); });
+    log('Donate button opens a pop-up with the PromptPay QR image (embedded, loads, sits inside the screen)', !!dm && !!img && /^data:image\/jpeg;base64,/.test(img.src) && img.naturalWidth > 300 && img.getBoundingClientRect().right <= innerWidth && img.getBoundingClientRect().bottom <= innerHeight, '');
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(300);
+    log('Escape closes only the donate pop-up', !$('[data-donate-modal]') && !!$('[data-donate-btn]'), '');
+    db.click(); await wait(300); $('[data-donate-modal] button[aria-label="Close"]').click(); await wait(300);
+    log('Close button closes the donate pop-up', !$('[data-donate-modal]'), ''); }
   // Changelog
   $('[data-version]').click(); await wait(300);
   log('version history opens with today\'s entry', !!$('[data-changelog]') && /v1\.\d+\.\d+/.test($('[data-changelog]').textContent), ''); await esc();

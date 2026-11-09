@@ -16,6 +16,8 @@ window.__uiAuditRun = async () => {
     for (const k of ['past', 'never']) { const b = $('[data-filter-reg="' + k + '"][aria-pressed="false"]'); if (b) { b.click(); await wait(250); } }
     $('[data-view="grid"]').click(); await wait(300); audit(lang + ' main grid');
     $('[data-view="list"]').click(); await wait(300); audit(lang + ' main list');
+    $('[data-view="table"]').click(); await wait(300); audit(lang + ' main table');
+    $('[data-donate-btn]').click(); await wait(400); if ($('[data-donate-modal]')) audit(lang + ' donate pop-up', $('[data-donate-modal]')); await esc();
     $('[data-view="grid"]').click(); await wait(300);
     audit(lang + ' header', $('header')); audit(lang + ' pinned bar', $('[data-search-bar]'));
     { const ft = $('[data-filters-toggle]'); const open = () => $('[data-filter-bar]').offsetParent; if (!open()) { ft.click(); await wait(300); } $('[data-filter-family="balanced"]').click(); await wait(250); audit(lang + ' filter panel and chips'); $('[data-clear-filters]').click(); await wait(250); }
