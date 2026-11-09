@@ -295,6 +295,9 @@ window.__ivfE2E = async function () {
   log('list view shows every fluid with values', $('#fluid-list').dataset.viewMode === 'list' && $$('#fluid-list [data-row-values]').length === 36, '');
   { const keys = $$('[data-guide-buttons] [data-guide]').map(x => x.dataset.guide).join();
     log('guide buttons grouped by task, in soft tints (light background, coloured text)', keys === 'choose,maint,drip,sodium,relower,water,kguide,dka,gir,icp,albumin' && getComputedStyle($('[data-guide="relower"]')).color !== 'rgb(255, 255, 255)', keys); }
+  { const box = $('[data-guide-buttons]'), tg = $('[data-tools-toggle]'); const shown = () => getComputedStyle(box).display !== 'none';
+    const was = shown(); tg.click(); await wait(150); const folded = !shown() && tg.getAttribute('aria-expanded') === 'false'; tg.click(); await wait(150);
+    log('Tools button folds the guide buttons away and shows them again', was && folded && shown() && tg.getAttribute('aria-expanded') === 'true', ''); }
   // Table view (Bedside UI): one row per fluid, fluid column pinned, view name shown on the toggle
   $('[data-view="table"]').click(); await wait(300);
   const rowsT = $$('#fluid-list [data-table-row]');

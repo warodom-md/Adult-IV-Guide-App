@@ -811,6 +811,7 @@ const changelogData = [
       'The guide buttons are grouped by task (fluid choice, maintenance and drip rate; sodium, re-lowering and water; potassium, DKA and glucose rate; raised ICP and albumin) and use the soft tints of the Bronchodilator guide. Re-lowering now has the sodium violet instead of the amber it shared with potassium.',
       'Fourteen new fluids, each with Thai FDA, US, UK, Ireland and Japan records checked on 9 November 2026: 50% and 20% dextrose; 0.9% NaCl with KCl 20 and 40 mmol/L; 5% dextrose in 0.9% NaCl with KCl 20 mmol/L; 5% dextrose in lactated Ringer’s; Ringer’s solution; 10% dextrose in 0.9% NaCl; sodium bicarbonate 8.4%, 7.5% and 1.26% (new Sodium bicarbonate type); gelatin 4% (Gelofusine), hydroxyethyl starch 6% (Voluven) and 10% dextran 40. Normosol-R pH 7.4 and Isolyte S are listed under Plasma-Lyte A, whose formulation they share. Not added for lack of a record or a verified formula: Volulyte and Tetraspan, 5% and 7.5% NaCl, bicarbonate 1.4%. The sodium, water deficit and maintenance calculators leave out bicarbonate, colloids and dextrose above 10%.',
       'The header no longer carries the line of text under the title.',
+      'A Tools button above the guide buttons folds them away or shows them again; the app remembers the choice.',
   ], bugs: [
     'Number boxes keep a minimum width on narrow phones, so the planned-change box in the water deficit guide no longer shrinks to a sliver beside a long unit label.',
   ] },
@@ -860,6 +861,7 @@ const CHANGELOG_TH = {
       'ปุ่มคู่มือจัดเป็นกลุ่มตามงาน (เลือกสารน้ำ บำรุงรักษา และอัตราหยด; โซเดียม การลดโซเดียมกลับ และน้ำ; โพแทสเซียม DKA และอัตราให้กลูโคส; ความดันในกะโหลกสูง และอัลบูมิน) และใช้สีอ่อนแบบเดียวกับคู่มือยาพ่น การลดโซเดียมกลับใช้สีม่วงของโซเดียมแทนสีอำพันที่ซ้ำกับโพแทสเซียม',
       'สารน้ำใหม่ 14 ชนิด ตรวจทะเบียน อย. สหรัฐฯ สหราชอาณาจักร ไอร์แลนด์ และญี่ปุ่น เมื่อ 9 พฤศจิกายน 2569: เดกซ์โทรส 50% และ 20%; 0.9% NaCl + KCl 20 และ 40 mmol/L; 5% เดกซ์โทรสใน 0.9% NaCl + KCl 20 mmol/L; 5% เดกซ์โทรสในแลคเตตริงเกอร์; ริงเกอร์; 10% เดกซ์โทรสใน 0.9% NaCl; โซเดียมไบคาร์บอเนต 8.4% 7.5% และ 1.26% (ชนิดใหม่: โซเดียมไบคาร์บอเนต); เจลาติน 4% (Gelofusine) ไฮดรอกซีเอทิลสตาร์ช 6% (Voluven) และเดกซ์แทรน 40 10% Normosol-R pH 7.4 และ Isolyte S แสดงอยู่ใต้ Plasma-Lyte A เพราะสูตรเดียวกัน ที่ไม่ได้เพิ่มเพราะไม่มีทะเบียนหรือสูตรที่ยืนยันได้: Volulyte และ Tetraspan, NaCl 5% และ 7.5%, ไบคาร์บอเนต 1.4% เครื่องคำนวณโซเดียม การขาดน้ำ และสารน้ำบำรุงรักษาไม่รวมไบคาร์บอเนต คอลลอยด์ และเดกซ์โทรสที่สูงกว่า 10%',
       'นำข้อความบรรทัดใต้ชื่อแอปที่ส่วนหัวออก',
+      'ปุ่มเครื่องมือเหนือปุ่มคู่มือ ใช้พับเก็บหรือแสดงปุ่มคู่มือ และแอปจำค่าที่เลือกไว้',
   ], bugs: [
     'ช่องกรอกตัวเลขมีความกว้างขั้นต่ำบนโทรศัพท์จอแคบ ช่องการเปลี่ยนแปลงที่วางแผนในคู่มือการขาดน้ำจึงไม่หดเหลือนิดเดียวข้างหน่วยที่ยาว',
   ] },
@@ -1002,6 +1004,7 @@ const translations = {
     keyNone: 'The fluid contains none.',
     keyCountries: 'Country chips', keyChipCurrent: 'Registered (country colour); the line beside it names the makers', keyChipPast: 'Registration ended (withdrawn or discontinued)', keyChipNever: 'Not registered: no product of this fluid and strength found', keyBands: 'Sodium bands', keyFlags: 'Warnings at the bottom of each card', keyFamilies: 'Types',
     // guides
+    tools: 'Tools',
     guides: { choose: 'Fluid choice', maint: 'Maintenance', sodium: 'Sodium & 3% bolus', relower: 'Relowering (ODS)', kguide: 'Potassium guide', dka: 'DKA / HHS', water: 'Water deficit', drip: 'Drip rate', gir: 'GIR Calculator', icp: 'ICP & Osmotherapy', albumin: 'Albumin Guide' },
     guideShort: { choose: 'Choice', maint: 'Maint.', sodium: 'Na⁺', relower: 'Relower', kguide: 'K⁺', dka: 'DKA', water: 'Water', drip: 'Drip', gir: 'GIR', icp: 'ICP', albumin: 'Albumin' },
     // disclaimer and references
@@ -1114,6 +1117,7 @@ const translations = {
     keyUnknown: 'ไม่มีเอกสารของผลิตภัณฑ์นี้ที่ระบุค่า',
     keyNone: 'สารน้ำนี้ไม่มีส่วนประกอบนี้',
     keyCountries: 'ชิปประเทศ', keyChipCurrent: 'มีทะเบียน (สีของประเทศ) ข้างชิประบุผู้ผลิต', keyChipPast: 'ทะเบียนสิ้นสุดแล้ว (ถอนหรือเลิกจำหน่าย)', keyChipNever: 'ไม่มีทะเบียน: ไม่พบผลิตภัณฑ์ชนิดและความแรงนี้', keyBands: 'ช่วงโซเดียม', keyFlags: 'คำเตือนด้านล่างของแต่ละการ์ด', keyFamilies: 'ชนิด',
+    tools: 'เครื่องมือ',
     guides: { choose: 'เลือกสารน้ำ', maint: 'บำรุงรักษา', sodium: 'Na⁺ และ 3% bolus', relower: 'การลด Na กลับ (ODS)', kguide: 'คู่มือโพแทสเซียม', dka: 'โปรโตคอล DKA/HHS', water: 'การขาดน้ำ', drip: 'อัตราหยด', gir: 'เครื่องคำนวณ GIR', icp: 'ICP และ Osmotherapy', albumin: 'แนวทางใช้อัลบูมิน' },
     guideShort: { choose: 'เลือก', maint: 'บำรุง', sodium: 'Na⁺', relower: 'ลด Na กลับ', kguide: 'K⁺', dka: 'DKA', water: 'น้ำ', drip: 'หยด', gir: 'GIR', icp: 'ICP', albumin: 'อัลบูมิน' },
     discTitle: 'ข้อควรทราบ',
@@ -3410,6 +3414,8 @@ function App() {
   const [detailId, setDetailId] = useState(fluidIdFromHash);
   const [highlightId, setHighlightId] = useState(null);
   const [guide, setGuide] = useState(null);
+  const [toolsOpen, setToolsOpen] = useState(() => store.get('ivf-tools-open', '1') === '1');
+  const toggleTools = () => setToolsOpen(v => { store.set('ivf-tools-open', v ? '0' : '1'); return !v; });
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isLegendOpen, setIsLegendOpen] = useState(false);
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
@@ -3547,7 +3553,11 @@ function App() {
         </header>
 
         <div ref={barRef} className="sticky top-0 z-30 pt-2 pb-2 md:pt-3 md:pb-2.5 -mt-2 md:-mt-3 bg-slate-100/95 backdrop-blur-md" data-search-bar>
-          <div className="grid grid-cols-3 gap-1 sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 w-full mb-2" data-guide-buttons>
+          <button type="button" onClick={toggleTools} data-tools-toggle aria-expanded={toolsOpen} aria-controls="guide-buttons" className="mb-1.5 flex items-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-3 py-1 rounded-lg font-bold shadow-sm text-xs transition-colors">
+            <Stethoscope className="w-3.5 h-3.5 shrink-0" /> {t.tools}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`w-3 h-3 shrink-0 transition-transform ${toolsOpen ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="guide-buttons" className={`${toolsOpen ? 'grid sm:flex' : 'hidden'} grid-cols-3 gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 w-full mb-2`} data-guide-buttons>
             {GUIDE_BTNS.map(([k, tone, Icon]) => (
               <button key={k} onClick={() => setGuide(k)} data-guide={k} aria-label={t.guides[k]} title={t.guides[k]} className={`flex flex-col sm:flex-row min-w-0 items-center justify-center gap-0.5 sm:gap-1.5 md:gap-2 ${tone} border px-0.5 py-1.5 sm:px-3 sm:py-2 md:px-4 rounded-lg font-bold shadow-sm transition-all active:scale-95 text-xs md:text-sm`}>
                 <Icon className="w-4 h-4 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 shrink-0" /> <span className="text-[10px] leading-[1.15] text-center sm:text-[length:inherit] sm:leading-normal sm:whitespace-nowrap min-w-0 max-w-full break-words">{narrow ? t.guideShort[k] : t.guides[k]}</span>
