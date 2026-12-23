@@ -67,7 +67,7 @@ window.__ivfE2E = async function () {
   log('filter pH < 6.0 (acidic): fluids with pH < 6.0 and chip shown', $$('#fluid-list [data-fluid]').length >= 6 && !!$('[data-chip="ph-acidic"]'), $$('#fluid-list [data-fluid]').length);
   $('[data-filter-ph="acidic"]').click(); await wait(200);
   $('[data-filter-ph="physio"]').click(); await wait(200);
-  log('filter pH 6.0–7.5 (near-physio): LRS and PLA (TOP Balance and albumin pH not on their labels)', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).sort().join() === 'lrs,pla', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).join());
+  log('filter pH 6.0–7.5 (near-physio): LRS, PLA and gelatin 4% (TOP Balance and albumin pH not on their labels)', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).sort().join() === 'gel,lrs,pla', $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).join());
   $('[data-clear-filters]').click(); await wait(200);
   // Countries and registration status (All countries are on from the start of the test)
   const ids = () => $$('#fluid-list [data-fluid]').map(x => x.dataset.fluid).sort().join();
