@@ -41,10 +41,10 @@ window.__uiAuditRun = async () => {
     if (modal()) audit(lang + ' sodium acute 3% bolus', modal());
     await esc();
     $('[data-bar-clear]').click(); await wait(250);
-    $('[data-guide="kguide"]').click(); await wait(400); await type($('[data-k-serum]'), '2.8'); await wait(150);
+    $('[data-guide="kguide"]').click(); await wait(400); await type($('[data-k-serum]'), '2.8'); await wait(600);
     if (modal()) audit(lang + ' potassium guide', modal()); await esc();
     $('[data-guide="dka"]').click(); await wait(400);
-    await type($('[data-dka-na]'), '132'); await type($('[data-dka-glucose]'), '220'); await type($('[data-dka-k]'), '3.2'); await type($('[data-dka-weight]'), '70'); $('[data-dka-type] button:nth-child(2)').click(); await wait(200);
+    await type($('[data-dka-na]'), '132'); await type($('[data-dka-glucose]'), '220'); await type($('[data-dka-k]'), '3.2'); await type($('[data-dka-weight]'), '70'); $('[data-dka-type] button:nth-child(2)').click(); await wait(600); // the HHS box opens with an animation
     if (modal()) audit(lang + ' dka protocol', modal()); await esc();
     $('[data-guide="maint"]').click(); await wait(400);
     await type($('[data-maint-weight]'), '110'); $('[data-maint-obese]').click(); await wait(150); await type($('[data-maint-height]'), '165'); await wait(200);

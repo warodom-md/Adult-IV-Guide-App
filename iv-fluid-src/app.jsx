@@ -258,6 +258,10 @@ const SOURCES = {
   usD5LR: { cite: "Lactated Ringer's and Dextrose (5%) Injection USP, Baxter, US label (DailyMed)", url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6acc9f96-7088-45a7-b48f-1a861e3467ab' },
   usRinger: { cite: "Ringer's Injection USP, B. Braun, US label (DailyMed)", url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01721071-af03-4894-95c1-10b8bc64b888' },
   usHco3: { cite: 'Sodium Bicarbonate Injection USP, Civica, US label (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3737e5e5-2296-4a3d-b8f1-dfea1eff1927' },
+  usHco75: { cite: 'Sodium Bicarbonate Injection USP 7.5% (Abboject syringe), Hospira/Pfizer, US label', url: 'https://www.pfizermedical.com/sodium-bicarbonate-1/storage-handling' },
+  ukGelo: { cite: 'Gelofusine Ecobag, B. Braun, Summary of Product Characteristics (emc, revised 20 Jan 2021)', url: 'https://www.medicines.org.uk/emc/product/15140/smpc' },
+  nzVoluven: { cite: 'Voluven 6% solution for infusion, Fresenius Kabi, New Zealand Data Sheet (Medsafe, September 2021)', url: 'https://medsafe.govt.nz/profs/Datasheet/v/Voluveninf.pdf' },
+  usLMD: { cite: '10% LMD in 0.9% Sodium Chloride Injection (dextran 40), Hospira, US label (Pfizer, revised 10/2018)', url: 'https://labeling.pfizer.com/ShowLabeling.aspx?id=5407' },
   usLR: { cite: "Lactated Ringer's Injection USP, Baxter, US label (DailyMed)", url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dad7735c-709b-40ea-ab7a-15577e24a966' },
   usPL: { cite: 'PLASMA-LYTE A Injection pH 7.4, Baxter, US label (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ec9e61c-2c26-402f-8604-f446b2e34058' },
   usAlb5: { cite: 'FLEXBUMIN 5% (Albumin [Human]), Takeda, US label (DailyMed)', url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79094f4e-5f5c-44d6-b563-d6078eafe83a' },
@@ -435,7 +439,7 @@ const FLUIDS = [
   { id: 'hco75', short: 'NaHCO3 7.5%', name: { en: "Sodium bicarbonate 7.5% (0.9 mmol/mL)", th: "โซเดียมไบคาร์บอเนต 7.5% (0.9 mmol/mL)" }, family: 'alkali',
     aliases: ['bicarb','bicarbonate','nahco3','7.5','sodium bicarb','ไบคาร์บอเนต'],
     formula: [['NaHCO3', 75]], formulaSrc: 'thReg', formulaReg: '1A 22/26',
-    label: {}, labelSrc: null,
+    label: { ph: '8.0 (7.0–8.5)' }, labelSrc: 'usHco75',
     thai: ['1A 22/26'] },
   { id: 'hco126', short: 'NaHCO3 1.26%', name: { en: "Sodium bicarbonate 1.26% (150 mmol/L)", th: "โซเดียมไบคาร์บอเนต 1.26% (150 mmol/L)" }, family: 'alkali',
     aliases: ['bicarb','bicarbonate','nahco3','1.26','isotonic bicarbonate','ไบคาร์บอเนต'],
@@ -445,17 +449,17 @@ const FLUIDS = [
   { id: 'gel', short: 'Gelatin 4%', name: { en: "Succinylated gelatin 4% (Gelofusine)", th: "ซัคซินิลเจลาติน 4% (Gelofusine)" }, family: 'colloid',
     aliases: ['gelofusine','gelatin','gelatine','colloid','geloplasma','เจลาติน'],
     formula: [['SuccGelatin', 40], ['NaCl', 7.01], ['NaOH', 1.36]], formulaSrc: 'thReg', formulaReg: '2C 7/46',
-    label: {}, labelSrc: null,
+    label: { ph: '7.4 ± 0.3' }, labelSrc: 'ukGelo',
     thai: ['2C 7/46'] },
   { id: 'voluven', short: 'HES 6%', name: { en: "Hydroxyethyl starch 6% in 0.9% NaCl (Voluven)", th: "ไฮดรอกซีเอทิลสตาร์ช 6% ใน 0.9% NaCl (Voluven)" }, family: 'colloid',
     aliases: ['voluven','hes','hydroxyethyl starch','starch','colloid','tetrastarch','ไฮดรอกซีเอทิล'],
     formula: [['HES', 60], ['NaCl', 9]], formulaSrc: 'thReg', formulaReg: '2C 35/44',
-    label: {}, labelSrc: null,
+    label: { ph: '4.0–5.5' }, labelSrc: 'nzVoluven',
     thai: ['2C 35/44'] },
   { id: 'dex40', short: 'Dextran 40', name: { en: "10% Dextran 40 in 0.9% NaCl", th: "10% เดกซ์แทรน 40 ใน 0.9% NaCl" }, family: 'colloid',
     aliases: ['dextran','dextran 40','lmd','low molecular dextran','colloid','เดกซ์แทรน'],
     formula: [['Dextran40', 100], ['NaCl', 9]], formulaSrc: 'thReg', formulaReg: '2A 45/28',
-    label: {}, labelSrc: null,
+    label: { ph: '4.9 (3.5–7.0)' }, labelSrc: 'usLMD',
     thai: ['2A 45/28'] },
 ];
 
@@ -797,7 +801,7 @@ const REFERENCES = [
   { key: 'confirm', cite: 'Wong F, Pappas SC, Curry MP, et al. Terlipressin plus albumin for the treatment of type 1 hepatorenal syndrome (CONFIRM). N Engl J Med 2021;384:818–828.', url: 'https://doi.org/10.1056/NEJMoa2008290' },
   { key: 'sood', cite: 'Sood L, Sterns RH, Hix JK, Silver SM, Chen L. Hypertonic saline and desmopressin: a simple strategy for safe correction of severe hyponatremia. Am J Kidney Dis 2013;61:571–578.', url: 'https://doi.org/10.1053/j.ajkd.2012.11.032' },
   { key: 'perianayagam', cite: 'Perianayagam A, Sterns RH, Silver SM, et al. DDAVP is effective in preventing and reversing inadvertent overcorrection of hyponatremia. Clin J Am Soc Nephrol 2008;3:331–336.', url: 'https://doi.org/10.2215/CJN.03190807' },
-  ...['usNaCl09', 'usNaCl045', 'usNaCl3', 'usDex', 'usDexNaCl', 'usKDexNaCl', 'usLR', 'usD50', 'usKNaCl', 'usD5LR', 'usRinger', 'usHco3', 'usPL', 'usAlb5', 'usAlb', 'usAlb25', 'usMan', 'thTopBal', 'thAcetRinger', 'euSterofundin'].map(k => ({ key: k, cite: SOURCES[k].cite, url: SOURCES[k].url })),
+  ...['usNaCl09', 'usNaCl045', 'usNaCl3', 'usDex', 'usDexNaCl', 'usKDexNaCl', 'usLR', 'usD50', 'usKNaCl', 'usD5LR', 'usRinger', 'usHco3', 'usHco75', 'ukGelo', 'nzVoluven', 'usLMD', 'usPL', 'usAlb5', 'usAlb', 'usAlb25', 'usMan', 'thTopBal', 'thAcetRinger', 'euSterofundin'].map(k => ({ key: k, cite: SOURCES[k].cite, url: SOURCES[k].url })),
 ];
 const refUrl = (key) => (REFERENCES.find(r => r.key === key) || {}).url;
 
@@ -805,6 +809,9 @@ const refUrl = (key) => (REFERENCES.find(r => r.key === key) || {}).url;
 // Changelog (newest first; one entry per day)
 // =====================================================================
 const changelogData = [
+  { version: 'v1.9.1', date: 'December 23, 2026', features: [
+      'pH added from product labels for sodium bicarbonate 7.5%, Gelofusine, Voluven and dextran 40. Still Unknown (no document gives the value): pH of 5%D/N/3, /4, /5, 10% dextrose in NSS, Ringer’s acetate, Acetar-5, TOP Balance, albumin, and energy of the acetate and polymer fluids.',
+  ], bugs: [] },
   { version: 'v1.9.0', date: 'November 9, 2026', features: [
     'New Table view next to Tile and List: one row per fluid with sodium, potassium, chloride, calcium, magnesium, buffer, dextrose, energy, osmolarity, pH and registration per country. The fluid column stays in place while the table scrolls sideways, and a row opens the details. The toggle shows the name of the view in use.',
     'New Donate button in the header (a heart): it opens a pop-up with the PromptPay QR code to support the guide. Donations are voluntary and change nothing in the content.',
@@ -855,6 +862,9 @@ const changelogData = [
   ], bugs: [] },
 ];
 const CHANGELOG_TH = {
+  'v1.9.1': { features: [
+      'เพิ่มค่า pH จากฉลากผลิตภัณฑ์ของโซเดียมไบคาร์บอเนต 7.5% Gelofusine Voluven และเดกซ์แทรน 40 ที่ยังไม่ทราบ (ไม่มีเอกสารระบุ): pH ของ 5%D/N/3, /4, /5, เดกซ์โทรส 10% ใน NSS, Ringer’s acetate, Acetar-5, TOP Balance, อัลบูมิน และพลังงานของสารน้ำที่มีอะซีเตตและพอลิเมอร์',
+  ], bugs: [] },
   'v1.9.0': { features: [
     'มุมมองตารางใหม่ ถัดจากมุมมองการ์ดและรายการ: หนึ่งแถวต่อสารน้ำหนึ่งชนิด แสดงโซเดียม โพแทสเซียม คลอไรด์ แคลเซียม แมกนีเซียม บัฟเฟอร์ เดกซ์โทรส พลังงาน ออสโมลาริตี pH และทะเบียนรายประเทศ คอลัมน์ชื่อสารน้ำอยู่กับที่ขณะเลื่อนตารางไปด้านข้าง แตะแถวเพื่อเปิดรายละเอียด และปุ่มสลับแสดงชื่อมุมมองที่ใช้อยู่',
     'ปุ่มบริจาคใหม่ที่ส่วนหัวของหน้า (รูปหัวใจ): เปิดหน้าต่างแสดงคิวอาร์โค้ดพร้อมเพย์เพื่อสนับสนุนคู่มือ การบริจาคเป็นไปตามความสมัครใจและไม่มีผลต่อเนื้อหา',
@@ -1022,7 +1032,7 @@ const translations = {
       spasovski: 'Hyponatraemia correction limits', devine: 'Ideal body weight', thfda: 'Thai registrations, holders and formulas',
       szczech: 'Free water deficit formula and correction limit', drugsfda: 'US registration status', dmd: 'UK products and status', hpra: 'EU (Ireland) registration status', pmda: 'Japan registrations',
       adaDka: 'DKA/HHS fluids, dextrose, potassium and insulin rates', katz: 'Glucose-adjusted sodium', kardalas: 'Hypokalaemia severity, deficit and IV potassium', espenIcu: 'Glucose infusion limits in ICU', sibicc: 'ICP/CPP thresholds, osmotherapy dose and limits', easl: 'Albumin in paracentesis, SBP, AKI/HRS; terlipressin and noradrenaline', sortSbp: 'Albumin in SBP trial', safeTbi: 'Albumin in traumatic brain injury', confirm: 'Terlipressin respiratory risk', sood: 'Desmopressin clamp with 3% saline', perianayagam: 'Desmopressin and 5% dextrose to re-lower sodium',
-      usD50: '50% dextrose: osmolarity, pH', usKNaCl: 'NSS + KCl: osmolarity and pH', usD5LR: "5% dextrose in lactated Ringer's: osmolarity, pH, energy", usRinger: "Ringer's solution: osmolarity, pH", usHco3: 'Sodium bicarbonate: pH, strength',
+      usD50: '50% dextrose: osmolarity, pH', usKNaCl: 'NSS + KCl: osmolarity and pH', usD5LR: "5% dextrose in lactated Ringer's: osmolarity, pH, energy", usRinger: "Ringer's solution: osmolarity, pH", usHco3: 'Sodium bicarbonate: pH, strength', usHco75: 'Sodium bicarbonate 7.5%: pH', ukGelo: 'Gelofusine: pH', nzVoluven: 'Voluven: pH', usLMD: 'Dextran 40 in NaCl: pH',
       usNaCl09: 'NSS values', usNaCl045: 'NSS/2 values, hyponatraemia warning', usNaCl3: '3% NaCl values, large-vein warning', usDex: '5% and 10% dextrose values, central vein at 900 mOsm/L or more, blood glucose', usDexNaCl: '5%D/NSS and 5%D/N/2 values, hyponatraemia warning', usKDexNaCl: '5%D/N/2 with KCl values',
       usLR: "Lactated Ringer's values, citrated-blood warning", usPL: 'Plasma-Lyte A values', usAlb5: 'Albumin 5%: sodium and oncotic effect', usAlb: 'Albumin 20%: sodium, oncotic effect, contraindications', usAlb25: 'Albumin 25%: sodium and oncotic effect', usMan: 'Mannitol 20% values, dosing and monitoring', thTopBal: 'TOP Balance values', thAcetRinger: "Ringer's acetate pH, calcium and ceftriaxone warning", euSterofundin: 'Sterofundin ISO values',
     },
@@ -1134,7 +1144,7 @@ const translations = {
       spasovski: 'ขีดจำกัดการแก้โซเดียมต่ำ', devine: 'น้ำหนักตัวในอุดมคติ', thfda: 'ทะเบียนไทย ผู้รับอนุญาต และสูตรตำรับ',
       szczech: 'สูตรการขาดน้ำอิสระและขีดจำกัดการแก้ไข', drugsfda: 'สถานะทะเบียนสหรัฐฯ', dmd: 'ผลิตภัณฑ์และสถานะในสหราชอาณาจักร', hpra: 'สถานะทะเบียน EU (ไอร์แลนด์)', pmda: 'ทะเบียนญี่ปุ่น',
       adaDka: 'สารน้ำ เดกซ์โทรส โพแทสเซียม และอินซูลินใน DKA/HHS', katz: 'โซเดียมปรับตามน้ำตาล', kardalas: 'ความรุนแรงของโพแทสเซียมต่ำ ปริมาณที่ขาด และการให้ทางหลอดเลือด', espenIcu: 'ขีดจำกัดการให้กลูโคสใน ICU', sibicc: 'เกณฑ์ ICP/CPP ขนาดและขีดจำกัดสารออสโมติก', easl: 'อัลบูมินในการเจาะน้ำในท้อง SBP AKI/HRS terlipressin และ noradrenaline', sortSbp: 'งานวิจัยอัลบูมินใน SBP', safeTbi: 'อัลบูมินในบาดเจ็บที่สมอง', confirm: 'ความเสี่ยงต่อระบบหายใจของ terlipressin', sood: 'Desmopressin clamp ร่วมกับ 3% saline', perianayagam: 'Desmopressin และ 5% dextrose เพื่อลดโซเดียมกลับ',
-      usD50: 'เดกซ์โทรส 50%: ออสโมลาริตี pH', usKNaCl: 'NSS + KCl: ออสโมลาริตีและ pH', usD5LR: '5% เดกซ์โทรสในแลคเตตริงเกอร์: ออสโมลาริตี pH พลังงาน', usRinger: 'ริงเกอร์: ออสโมลาริตี pH', usHco3: 'โซเดียมไบคาร์บอเนต: pH และความเข้มข้น',
+      usD50: 'เดกซ์โทรส 50%: ออสโมลาริตี pH', usKNaCl: 'NSS + KCl: ออสโมลาริตีและ pH', usD5LR: '5% เดกซ์โทรสในแลคเตตริงเกอร์: ออสโมลาริตี pH พลังงาน', usRinger: 'ริงเกอร์: ออสโมลาริตี pH', usHco3: 'โซเดียมไบคาร์บอเนต: pH และความเข้มข้น', usHco75: 'โซเดียมไบคาร์บอเนต 7.5%: pH', ukGelo: 'Gelofusine: pH', nzVoluven: 'Voluven: pH', usLMD: 'เดกซ์แทรน 40 ใน NaCl: pH',
       usNaCl09: 'ค่าของ NSS', usNaCl045: 'ค่าของ NSS/2', usNaCl3: 'ค่าของ 3% NaCl คำเตือนให้ทางหลอดเลือดใหญ่', usDex: 'ค่าของ 5% และ 10% เดกซ์โทรส central vein เมื่อ 900 mOsm/L ขึ้นไป น้ำตาลในเลือด', usDexNaCl: 'ค่าของ 5%D/NSS และ 5%D/N/2 คำเตือนโซเดียมต่ำ', usKDexNaCl: 'ค่าของ 5%D/N/2 ผสม KCl',
       usLR: "ค่าของ Lactated Ringer's คำเตือนเรื่องแคลเซียม", usPL: 'ค่าของ Plasma-Lyte A', usAlb5: 'อัลบูมิน 5%: โซเดียมและผลทางออนโคติก', usAlb: 'อัลบูมิน 20%: โซเดียม ผลทางออนโคติก ข้อห้ามใช้', usAlb25: 'อัลบูมิน 25%: โซเดียมและผลทางออนโคติก', usMan: 'ค่า ขนาดยา และการติดตามของแมนนิทอล 20%', thTopBal: 'ค่าของ TOP Balance', thAcetRinger: "pH ของ Ringer's acetate คำเตือนแคลเซียมกับ ceftriaxone", euSterofundin: 'ค่าของ Sterofundin ISO',
     },
