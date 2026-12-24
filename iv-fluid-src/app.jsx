@@ -809,6 +809,9 @@ const refUrl = (key) => (REFERENCES.find(r => r.key === key) || {}).url;
 // Changelog (newest first; one entry per day)
 // =====================================================================
 const changelogData = [
+  { version: 'v1.9.2', date: 'December 24, 2026', features: [
+      'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
+  ], bugs: [] },
   { version: 'v1.9.1', date: 'December 23, 2026', features: [
       'pH added from product labels for sodium bicarbonate 7.5%, Gelofusine, Voluven and dextran 40. Still Unknown (no document gives the value): pH of 5%D/N/3, /4, /5, 10% dextrose in NSS, Ringer’s acetate, Acetar-5, TOP Balance, albumin, and energy of the acetate and polymer fluids.',
   ], bugs: [] },
@@ -862,6 +865,9 @@ const changelogData = [
   ], bugs: [] },
 ];
 const CHANGELOG_TH = {
+  'v1.9.2': { features: [
+      'เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้',
+  ], bugs: [] },
   'v1.9.1': { features: [
       'เพิ่มค่า pH จากฉลากผลิตภัณฑ์ของโซเดียมไบคาร์บอเนต 7.5% Gelofusine Voluven และเดกซ์แทรน 40 ที่ยังไม่ทราบ (ไม่มีเอกสารระบุ): pH ของ 5%D/N/3, /4, /5, เดกซ์โทรส 10% ใน NSS, Ringer’s acetate, Acetar-5, TOP Balance, อัลบูมิน และพลังงานของสารน้ำที่มีอะซีเตตและพอลิเมอร์',
   ], bugs: [] },
