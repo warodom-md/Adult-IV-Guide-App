@@ -50,3 +50,19 @@ html.frame-clipped .fixed.inset-0 > * { max-height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .animate-in { animation: none; }
 }
+
+/* Phones: larger text and tap targets. Sizes in app.jsx stay as they are for tablets, computers. */
+@media screen and (max-width: 639px) {
+  :where(body *).text-\[9px\],
+  :where(body *).text-\[10px\] { font-size: 12px; }
+  :where(body *).text-\[11px\],
+  :where(body *).text-xs { font-size: 13px; }
+  #root button { min-height: 36px; }
+  #root button:has(> svg:only-child), #root .flex-wrap > button, #root .h-\[26px\] > button { min-width: 36px; }
+  #root .flex.h-9 { height: 44px; }
+  #root .flex.h-9 button { min-width: 32px; }
+  #root .flex.h-9 select { font-size: 12px; }
+  /* filter chips: the box grows with its buttons */
+  #root .h-\[26px\] { height: auto; min-height: 40px; max-width: 100%; flex-wrap: wrap; }
+  #root .h-\[26px\] > button { height: 34px; min-height: 34px; }
+}
