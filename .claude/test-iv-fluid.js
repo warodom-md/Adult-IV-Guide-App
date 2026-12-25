@@ -18,6 +18,7 @@ const TEST = path.join(ROOT, 'iv-fluid-src', 'tests', 'e2e.js');
 const AUDIT = path.join(__dirname, 'ui-audit.js');
 const AUDIT_RUN = path.join(ROOT, 'iv-fluid-src', 'tests', 'ui-audit-run.js');
 const BROWSERS = [
+  process.env.CHROME || '', // set on GitHub (.github/workflows/checks.yml)
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -32,7 +33,7 @@ async function main() {
   if (!exe) throw new Error('No Edge or Chrome found.');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ivf-test-'));
   const browser = spawn(exe, [
-    '--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0',
+    '--headless=new', '--disable-gpu', ...(process.env.CHROME ? ['--no-sandbox'] : []), '--no-first-run', '--remote-debugging-port=0',
     // keep timers at full speed: background throttling made long runs crawl and time out
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
     `--user-data-dir=${profile}`, '--blink-settings=preferredColorScheme=1', '--window-size=1280,1000',
