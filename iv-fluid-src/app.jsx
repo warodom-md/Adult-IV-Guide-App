@@ -809,7 +809,8 @@ const refUrl = (key) => (REFERENCES.find(r => r.key === key) || {}).url;
 // Changelog (newest first; one entry per day)
 // =====================================================================
 const changelogData = [
-  { version: 'v1.9.2', date: 'December 24, 2026', features: [
+  {version:"v1.9.3",date:"January 1, 2027",features:["The title header now has a soft colour for the app’s topic."],bugs:[]},
+{ version: 'v1.9.2', date: 'December 24, 2026', features: [
       'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
       'Phones: larger text (12 px or more) and larger buttons. Tablets and computers are unchanged.',
   ], bugs: [] },
@@ -865,7 +866,7 @@ const changelogData = [
     'Water deficit guide for hypernatraemia: free water deficit, time to correct at a planned rate, and litres of each sodium-poor fluid for that day.',
   ], bugs: [] },
 ];
-const CHANGELOG_TH = {
+const CHANGELOG_TH = {"v1.9.3":{features:["หัวข้อแอปมีพื้นสีอ่อนตามหมวดของแอปแล้ว"],bugs:[]},
   'v1.9.2': { features: [
       'เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้',
       'บนโทรศัพท์: ตัวอักษรใหญ่ขึ้น (อย่างน้อย 12 px) และปุ่มใหญ่ขึ้น แท็บเล็ตและคอมพิวเตอร์ ไม่เปลี่ยน',
